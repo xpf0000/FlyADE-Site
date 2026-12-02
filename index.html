@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101210">
+  <title>FlyADE | Your agents. One workspace.</title>
+  <meta name="description" content="FlyADE brings coding agents, terminal sessions, project files, and local AI memory together in one open-source desktop workspace.">
+  <link rel="canonical" href="https://xpf0000.github.io/FlyADE-Site/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FlyADE | Your agents. One workspace.">
+  <meta property="og:description" content="A desktop workspace for coding agents, terminals, files, and local AI memory.">
+  <meta property="og:url" content="https://xpf0000.github.io/FlyADE-Site/">
+  <meta property="og:image" content="https://xpf0000.github.io/FlyADE-Site/assets/screens/workspace.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./assets/mark.png" type="image/png">
+  <link rel="preload" href="./assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./site.js"></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main" data-copy="skip">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="FlyADE">
+        <img src="./assets/mark.png" width="35" height="35" alt="">
+        <span>FlyADE</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#workspace" data-copy="navWorkspace">Workspace</a>
+        <a href="#memory" data-copy="navMemory">AI Memory</a>
+        <a href="#download" data-copy="navDownload">Download</a>
+      </nav>
+      <div class="header-actions">
+        <a class="github" href="https://github.com/xpf0000/FlyADE">GitHub</a>
+        <button class="language" type="button" id="language" hidden lang="zh-CN" aria-label="切换到简体中文">简体中文</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="workspace" aria-labelledby="hero-title">
+      <div class="hero-art" aria-hidden="true"></div>
+      <div class="wrap hero-layout">
+        <div class="hero-copy">
+          <h1 id="hero-title"><span data-copy="heroLine1">Your agents.</span><span data-copy="heroLine2">One workspace.</span></h1>
+          <p data-copy="heroBody">Run your coding agents, manage terminals and files, and keep project memory in one local desktop app.</p>
+          <a class="button primary" href="#download" data-copy="heroDownload">Download FlyADE</a>
+        </div>
+
+        <div class="product" role="group" aria-label="FlyADE product preview">
+          <div class="product-tabs" aria-label="Product views" data-tabs="preview" hidden>
+            <button type="button" data-tab="workspace" data-copy="tabWorkspace">Workspace</button>
+            <button type="button" data-tab="parallel" data-copy="tabParallel">Split terminals</button>
+            <button type="button" data-tab="memory" data-copy="tabMemory">AI Memory</button>
+          </div>
+          <div id="preview-panel" class="product-frame">
+            <a id="preview-link" href="./assets/screens/workspace.webp" target="_blank" rel="noopener" aria-label="Open full-size workspace screenshot">
+              <img id="product-image" src="./assets/screens/workspace.webp" width="1440" height="900" fetchpriority="high" alt="FlyADE workbench with a local project and its terminal">
+            </a>
+          </div>
+          <p class="preview-note" id="preview-note" aria-live="polite">Project files, native sessions, and terminals in view.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="support" aria-labelledby="support-title">
+      <div class="wrap support-inner">
+        <h2 id="support-title" data-copy="supportTitle">Use the agents you already know.</h2>
+        <ul class="agent-list" aria-label="Supported coding agents">
+          <li>Codex</li>
+          <li>Claude Code</li>
+          <li>OpenCode</li>
+          <li>Kimi Code</li>
+          <li>GitHub Copilot CLI</li>
+          <li>Antigravity CLI</li>
+          <li>ZCode</li>
+          <li>Muse Code</li>
+          <li>Pi</li>
+          <li>Kiro CLI</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="workflow wrap" aria-labelledby="workflow-title">
+      <div class="workflow-heading">
+        <h2 class="section-title" id="workflow-title" data-copy="workflowTitle">See the work through.</h2>
+        <p data-copy="workflowBody">Open a local project and give each task a place to run, from the first prompt to reviewing the files it changed.</p>
+      </div>
+      <dl class="workflow-list">
+        <div>
+          <dt data-copy="flowParallel">Run tasks side by side</dt>
+          <dd data-copy="flowParallelBody">Split terminals when you need both in view. Give parallel tasks their own Git worktrees and branches.</dd>
+        </div>
+        <div>
+          <dt data-copy="flowResume">Pick up where you left off</dt>
+          <dd data-copy="flowResumeBody">Search native agent history, resume a session, or return to a terminal when it asks for your attention.</dd>
+        </div>
+        <div>
+          <dt data-copy="flowFiles">Review changes in place</dt>
+          <dd data-copy="flowFilesBody">Open files beside a terminal, edit code or Markdown, and share a marked-up screenshot with your agent.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="memory" id="memory" aria-labelledby="memory-title">
+      <div class="wrap memory-layout">
+        <div class="memory-image">
+          <img src="./assets/screens/memory.webp" width="1440" height="900" loading="lazy" decoding="async" alt="FlyADE AI Memory Center with the project memory map and records" data-alt="memoryAlt">
+        </div>
+        <div class="memory-copy">
+          <h2 class="section-title" id="memory-title" data-copy="memoryTitle">Keep the context.</h2>
+          <p data-copy="memoryBody">Save project conventions, useful commands, and decisions on your machine. When you hand work to another agent, choose which notes go with it.</p>
+          <p class="memory-detail" data-copy="memoryDetail">Agent sign-in and model access stay with the CLI you choose.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="downloads wrap" id="download" aria-labelledby="download-title">
+      <div class="download-heading">
+        <h2 class="section-title" id="download-title" data-copy="downloadTitle">Get FlyADE</h2>
+        <p data-copy="downloadBody">Choose an installer for your operating system and processor.</p>
+      </div>
+      <div class="download-box">
+        <div class="download-toolbar">
+          <div class="platform-tabs" data-tabs="platform" aria-label="Operating system" hidden>
+            <button type="button" data-tab="mac">macOS</button>
+            <button type="button" data-tab="win">Windows</button>
+            <button type="button" data-tab="linux">Linux</button>
+          </div>
+          <p id="release-version" class="release-version" aria-live="polite" hidden></p>
+        </div>
+        <section class="platform-panel" id="platform-mac" data-platform="mac" aria-label="macOS">
+          <div class="download-row">
+            <div><h3 data-copy="appleSilicon">Apple Silicon</h3><p data-copy="appleSiliconDetail">Mac with an Apple chip</p></div>
+            <div class="formats">
+              <a class="button format" data-asset="mac-arm64-dmg" href="https://github.com/xpf0000/FlyADE/releases/latest" aria-label="Download Apple Silicon DMG">DMG</a>
+              <a class="button format" data-asset="mac-arm64-zip" href="https://github.com/xpf0000/FlyADE/releases/latest" aria-label="Download Apple Silicon ZIP">ZIP</a>
+            </div>
+          </div>
+          <div class="download-row">
+            <div><h3>Intel</h3><p data-copy="intelDetail">Mac with an Intel processor</p></div>
+            <div class="formats">
+              <a class="button format" data-asset="mac-x64-dmg" href="https://github.com/xpf0000/FlyADE/releases/latest" aria-label="Download Intel Mac DMG">DMG</a>
+              <a class="button format" data-asset="mac-x64-zip" href="https://github.com/xpf0000/FlyADE/releases/latest" aria-label="Download Intel Mac ZIP">ZIP</a>
+            </div>
+          </div>
+        </section>
+        <section class="platform-panel" id="platform-win" data-platform="win" aria-label="Windows">
+          <div class="download-row">
+            <div><h3 data-copy="winInstaller">Windows installer</h3><p>x64 · NSIS</p></div>
+            <div class="formats"><a class="button format" data-asset="win-x64-installer" href="https://github.com/xpf0000/FlyADE/releases/latest" aria-label="Download Windows x64 installer EXE">EXE</a></div>
+          </div>
+          <div class="download-row">
+            <div><h3 data-copy="winPortable">Windows portable</h3><p>x64</p></div>
+            <div class="formats"><a class="button format" data-asset="win-x64-portable" href="https://github.com/xpf0000/FlyADE/releases/latest" aria-label="Download Windows x64 portable EXE">EXE</a></div>
+          </div>
+        </section>
+        <section class="platform-panel" id="platform-linux" data-platform="linux" aria-label="Linux">
+          <div class="download-row">
+            <div><h3>Linux x64</h3><p data-copy="linuxX64Detail">Intel and AMD processors</p></div>
+            <div class="formats">
+              <a class="button format" data-asset="linux-x64-deb" href="https://github.com/xpf0000/FlyADE/releases/latest" aria-label="Download Linux x64 DEB">DEB</a>
+              <a class="button format" data-asset="linux-x64-rpm" href="https://github.com/xpf0000/FlyADE/releases/latest" aria-label="Download Linux x64 RPM">RPM</a>
+            </div>
+          </div>
+          <div class="download-row">
+            <div><h3>Linux ARM64</h3><p data-copy="linuxArmDetail">64-bit ARM processors</p></div>
+            <div class="formats">
+              <a class="button format" data-asset="linux-arm64-deb" href="https://github.com/xpf0000/FlyADE/releases/latest" aria-label="Download Linux ARM64 DEB">DEB</a>
+              <a class="button format" data-asset="linux-arm64-rpm" href="https://github.com/xpf0000/FlyADE/releases/latest" aria-label="Download Linux ARM64 RPM">RPM</a>
+            </div>
+          </div>
+        </section>
+      </div>
+      <p class="release-fallback"><a href="https://github.com/xpf0000/FlyADE/releases" data-copy="allReleases">View all releases on GitHub</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="#top" aria-label="FlyADE">
+        <img src="./assets/mark.png" width="31" height="31" alt="">
+        <span>FlyADE</span>
+      </a>
+      <p data-copy="footerLine">An open-source desktop workspace for coding agents.</p>
+      <div class="footer-links">
+        <a href="https://github.com/xpf0000/FlyADE">GitHub</a>
+        <a href="https://github.com/xpf0000/FlyADE/blob/master/LICENSE" data-copy="license">MIT License</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
