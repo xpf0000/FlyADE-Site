@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5eadf">
+  <title>FlyADE｜面向 AI 智能体的桌面工作空间</title>
+  <meta name="description" content="在同一个桌面工作空间中使用 Codex、Claude Code 等 AI 智能体。按项目整理终端和文件，处理审批，接续原生会话，在不同智能体之间复用项目上下文。支持 macOS、Windows 和 Linux。">
+  <link rel="canonical" href="https://flyade.app/zh/">
+  <link rel="alternate" hreflang="en" href="https://flyade.app/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://flyade.app/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://flyade.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FlyADE">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="FlyADE｜面向 AI 智能体的桌面工作空间">
+  <meta property="og:description" content="在同一个桌面工作空间中使用 Codex、Claude Code 等 AI 智能体。按项目整理终端和文件，处理审批，接续原生会话，在不同智能体之间复用项目上下文。支持 macOS、Windows 和 Linux。">
+  <meta property="og:url" content="https://flyade.app/zh/">
+  <meta property="og:image" content="https://flyade.app/assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="FlyADE 工作空间中的原生终端和待处理事项面板。">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FlyADE｜面向 AI 智能体的桌面工作空间">
+  <meta name="twitter:description" content="在同一个桌面工作空间中使用 Codex、Claude Code 等 AI 智能体。按项目整理终端和文件，处理审批，接续原生会话，在不同智能体之间复用项目上下文。支持 macOS、Windows 和 Linux。">
+  <meta name="twitter:image" content="https://flyade.app/assets/share.jpg">
+  <meta name="twitter:image:alt" content="FlyADE 工作空间中的原生终端和待处理事项面板。">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://flyade.app/#app",
+  "name": "FlyADE",
+  "url": "https://flyade.app/",
+  "description": "在同一个桌面工作空间中使用 Codex、Claude Code 等 AI 智能体。按项目整理终端和文件，处理审批，接续原生会话，在不同智能体之间复用项目上下文。支持 macOS、Windows 和 Linux。",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": [
+    "macOS",
+    "Windows",
+    "Linux"
+  ],
+  "softwareVersion": "0.3.14",
+  "downloadUrl": "https://github.com/xpf0000/FlyADE/releases/tag/v0.3.14",
+  "license": "https://github.com/xpf0000/FlyADE/blob/v0.3.14/LICENSE",
+  "image": "https://flyade.app/assets/share.jpg",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://flyade.app/zh/",
+    "name": "FlyADE｜面向 AI 智能体的桌面工作空间",
+    "inLanguage": "zh-Hans"
+  }
+}</script>
+  <link rel="icon" href="../assets/flyade.png">
+  <link rel="preload" as="image" media="(max-width: 590px)" imagesrcset="../assets/workspace-800.webp 800w, ../assets/workspace-1080.webp 1080w, ../assets/workspace-1280.webp 1280w, ../assets/workspace-2400.webp 2400w" imagesizes="91vw" fetchpriority="high">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../workflow.css">
+  <link rel="stylesheet" href="../closing.css">
+  <script src="../downloads.js" defer></script>
+  <link rel="preload" as="image" media="(min-width: 1200px)" href="../assets/intro-art.webp" fetchpriority="high">
+  <link rel="preload" as="image" media="(max-width: 1199px)" href="../assets/intro-mobile.webp">
+</head>
+<body>
+  <a class="skip" href="#main">跳至主要内容</a>
+  <main>
+  <div class="region-intro" id="top">
+    <div class="region-art" aria-hidden="true"></div>
+    <div class="canvas">
+      <header class="masthead">
+        <a class="brand" href="#top" aria-label="FlyADE 首页"><img src="../assets/flyade.png" alt="" width="48" height="48">FlyADE</a>
+        <nav aria-label="主导航">
+          <a href="#product">产品</a>
+          <a href="https://github.com/xpf0000/FlyADE/blob/master/README.zh-CN.md#开始使用">文档</a>
+          <a href="https://github.com/xpf0000/FlyADE/issues">社区</a>
+          <a href="../" lang="en" hreflang="en">English</a>
+        </nav>
+        <a class="button primary nav-download" href="#download">下载 FlyADE <span aria-hidden="true">↗</span></a>
+      </header>
+      <div id="main" tabindex="-1">
+        <section class="hero" aria-labelledby="headline">
+          <div class="hero-copy">
+            <h1 id="headline">面向 AI 智能体的<br><span>桌面工作空间</span></h1>
+            <p class="intro">把项目、终端、文件和多个 AI 智能体放在一起。从提出想法到拿到结果，都在同一个工作空间里完成。</p>
+            <div class="actions">
+              <a class="button primary" href="#download">下载 FlyADE <span aria-hidden="true">↗</span></a>
+              <a class="button secondary" id="tour-link" href="../assets/flyade-tour.mp4">观看演示</a>
+            </div>
+            <ul class="features" aria-label="工作空间功能">
+              <li>
+                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m2 9 13-6 15 7-13 7L2 10Zm0 8 15 7 13-7M2 23l15 7 13-7"/></svg>
+                <span>项目与<br>上下文</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m3 5 11 10L3 26m17 0h10"/></svg>
+                <span>多个<br>AI 智能体</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="25" rx="2"/><circle cx="11" cy="11" r="2"/><path d="m5 25 8-8 4 4 7-8 4 3"/></svg>
+                <span>文件与<br>截图</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 23c3-2 3-6 4-11 1-4 3-7 8-7s8 3 9 7c1 5 1 9 4 11H4Zm9 5c1 3 5 3 6 0M14 4h4"/></svg>
+                <span>审批与<br>待办</span>
+              </li>
+            </ul>
+          </div>
+          <div class="artwork" role="group" aria-label="FlyADE 工作空间预览">
+            <div class="workspace">
+              <picture>
+                <source media="(max-width: 590px)" sizes="91vw" srcset="../assets/workspace-800.webp 800w, ../assets/workspace-1080.webp 1080w, ../assets/workspace-1280.webp 1280w, ../assets/workspace-2400.webp 2400w">
+                <img src="../assets/workspace-1280.webp"
+                   srcset="../assets/workspace-800.webp 800w, ../assets/workspace-1280.webp 1280w, ../assets/workspace-2400.webp 2400w"
+                   sizes="(max-width: 1199px) 91vw, (min-width: 2048px) 1229px, 60vw"
+                   width="3200" height="2000" fetchpriority="high"
+                   alt="Codex 和 Claude Code 在 FlyADE 中并排运行，分别处理两个 Atlas 项目。">
+              </picture>
+            </div>
+            <img class="attention" src="../assets/attention.webp" width="590" height="570"
+                 alt="待处理面板中各有一项已完成、需要回复和等待审批的任务。">
+          </div>
+        </section>
+
+        <section class="friction" id="product" aria-labelledby="friction-title">
+          <header class="friction-header">
+            <p class="eyebrow">日常工作</p>
+            <h2 class="chapter-title" id="friction-title">窗口一多，<br>就得来回切换。</h2>
+            <p class="friction-summary">终端开了好几个，文件散落各处。<br>每换一个智能体，<br>又要从头交代项目背景。</p>
+          </header>
+          <div class="tool-comparison">
+            <figure class="scattered-tools">
+              <div class="scattered-stack">
+                <img class="claude-tool" src="../assets/friction-claude.webp" width="1000" height="578" loading="lazy" alt="Claude Code 正在检查 Atlas 的活动时间线。">
+                <img class="codex-tool" src="../assets/friction-codex.webp" width="960" height="507" loading="lazy" alt="Codex 在另一个终端检查刷新令牌的轮换逻辑。">
+                <img class="editor-tool" src="../assets/friction-editor.webp" width="1152" height="702" loading="lazy" alt="浅色代码编辑器中打开了时间线的 TypeScript 源文件。">
+                <img class="tree-tool" src="../assets/friction-tree.webp" width="474" height="840" loading="lazy" alt="Atlas Web 项目的文件树。">
+              </div>
+              <figcaption>分散的工具</figcaption>
+            </figure>
+            <svg class="comparison-arrow" viewBox="0 0 84 34" fill="none" aria-hidden="true"><path d="M2 17h76M63 3l16 14-16 14" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <figure class="unified-tools">
+              <div class="unified-visual">
+                <img src="../assets/active-workspace-960.webp"
+                     srcset="../assets/active-workspace-960.webp 960w, ../assets/active-workspace-1760.webp 1760w"
+                     sizes="(max-width: 1199px) 90vw, (min-width: 2048px) 875px, 42.7vw"
+                     width="1760" height="1100" loading="lazy" alt="同一个 FlyADE 窗口中显示 Atlas 项目、文件树、运行中的终端和待处理事项。">
+              </div>
+              <figcaption>统一的工作空间</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="project-context" id="project-context" aria-labelledby="context-title">
+          <div class="context-copy">
+            <p class="eyebrow">项目上下文</p>
+            <h2 class="chapter-title" id="context-title">让 AI 智能体<br>了解你的<br>项目背景。</h2>
+            <p class="context-summary">整理项目、关联代码仓库，让不同智能体都能使用同一份项目说明。</p>
+            <ul class="context-benefits">
+              <li><strong>整理项目</strong><span>把项目说明和目录放在一起。</span></li>
+              <li><strong>关联相关项目</strong><span>让智能体了解仓库之间的关系。</span></li>
+              <li><strong>复用项目上下文</strong><span>开始新会话时，省去重复介绍项目的步骤。</span></li>
+            </ul>
+          </div>
+          <div class="context-layers">
+            <picture class="project-overview">
+              <source media="(max-width: 590px)" srcset="../assets/project-description.webp" width="1520" height="448">
+              <img src="../assets/project-overview.webp" width="2000" height="745" loading="lazy" alt="Atlas Web 的项目概览，包含仓库路径及其使用 Atlas API 和 Atlas UI 的说明。">
+            </picture>
+            <img class="related-projects" src="../assets/related-projects.webp" width="932" height="396" loading="lazy" alt="关联项目列表中已选中 Atlas API、Atlas UI 和 Atlas Docs。">
+            <figure class="context-preview">
+              <picture>
+                <source media="(max-width: 590px)" srcset="../assets/context-excerpt.webp" width="1024" height="675">
+                <img src="../assets/context-preview.webp" width="1024" height="862" loading="lazy" alt="Atlas Web 的上下文预览，列出了工作目录、项目描述和关联的 Atlas API 项目。">
+              </picture>
+              <figcaption>项目上下文预览</figcaption>
+            </figure>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+  <div class="agent-region">
+    <img class="agent-material" src="../assets/agent-material.webp" width="1536" height="1024" loading="lazy" alt="">
+    <div class="agent-canvas">
+      <section class="agent-workspace" id="agent-workspace" aria-labelledby="agent-title">
+        <header class="agent-heading">
+          <p class="agent-eyebrow">智能体工作空间</p>
+          <h2 id="agent-title">让多个 AI 智能体<span>并肩工作。</span></h2>
+          <p class="agent-intro">在原生终端里使用 Claude Code、Codex、Kimi 等 AI 命令行工具。 <span>按项目和任务管理各自的会话。</span></p>
+        </header>
+        <div class="agent-stage">
+          <figure class="session-window">
+            <figcaption class="tech-label">按项目管理会话</figcaption>
+            <picture>
+              <source media="(max-width: 590px)" srcset="../assets/sessions-header.webp" width="1248" height="423">
+              <img src="../assets/workspace-1280.webp" srcset="../assets/workspace-800.webp 800w, ../assets/workspace-1280.webp 1280w, ../assets/workspace-2400.webp 2400w"
+                 sizes="(max-width: 1199px) 88vw, (min-width: 2048px) 1681px, 82.1vw"
+                 width="3200" height="2000" loading="lazy"
+                 alt="工作空间侧栏列出 Atlas 项目及其正在运行的会话。">
+            </picture>
+          </figure>
+          <figure class="split-window">
+            <figcaption class="tech-label">分屏终端</figcaption>
+            <picture>
+              <source media="(max-width: 1199px)" srcset="../assets/split-detail.webp" width="800" height="830">
+              <img src="../assets/split-1440.webp" srcset="../assets/split-1440.webp 1440w, ../assets/split-2140.webp 2140w"
+                   sizes="(min-width: 2048px) 1631px, 79.7vw" width="2140" height="1500" loading="lazy"
+                   alt="Codex 在 Atlas API 中检查令牌轮换，Claude Code 同时在 Atlas Web 中按天整理活动时间线。">
+            </picture>
+          </figure>
+          <p class="cli-annotation"><span class="tech-label">原生命令行</span>沿用熟悉的工具。</p>
+        </div>
+      </section>
+      <section class="agent-attention" id="attention" aria-labelledby="attention-title">
+        <header class="attention-heading">
+          <p class="agent-eyebrow">待处理事项</p>
+          <h2 id="attention-title">需要你时，<span>一眼就知道。</span></h2>
+          <p class="attention-intro">不用轮流查看每个终端。等待审批的操作、需要回答的问题和已完成的任务，都集中在这里。</p>
+        </header>
+        <div class="attention-scene">
+          <img class="queue-environment" src="../assets/attention-environment.webp" width="1004" height="1174" loading="lazy" alt="">
+          <img class="queue-detail" src="../assets/attention.webp" width="590" height="570" loading="lazy"
+               alt="待处理事项中，Atlas Docs 的活动 API 文档已完成，Atlas Admin 的仪表盘筛选任务需要回复，Atlas API 的令牌轮换操作等待审批。">
+        </div>
+        <dl class="attention-states">
+          <div><dt>本轮已完成</dt><dd>任务完成后，回来查看结果。</dd></div>
+          <div><dt>需要回复</dt><dd>智能体有疑问时，接着回答。</dd></div>
+          <div><dt>等待审批</dt><dd>在操作执行前查看并决定是否批准。</dd></div>
+        </dl>
+      </section>
+    </div>
+  </div>
+  <div class="workflow">
+    <img class="workflow-material" src="../assets/workflow-material.webp" loading="lazy" width="1024" height="2454" alt="">
+    <div class="workflow-canvas">
+      <section id="files" aria-labelledby="files-title">
+        <header class="flow-header files-header">
+          <p class="flow-eyebrow">文件与截图</p>
+          <h2 id="files-title">与智能体一起工作，<br><span>文件就在手边。</span></h2>
+          <p class="flow-lead">编辑文件、预览文档、截取屏幕，都在当前工作空间里完成。</p>
+        </header>
+        <article class="files-scene">
+          <div class="scene-copy">
+            <p class="flow-label">01 / 文件</p>
+            <h3>一边编辑文件，<br>一边使用智能体。</h3>
+            <p>浏览项目文件、修改代码或预览 Markdown，随时回到智能体终端。</p>
+          </div>
+          <div class="scene-art editor-art">
+            <picture class="file-editor">
+              <source media="(max-width: 599px)" srcset="../assets/file-editor-detail.webp" width="1250" height="825">
+              <img src="../assets/file-editor-1280.webp" srcset="../assets/file-editor-1280.webp 1280w, ../assets/file-editor-2080.webp 2080w"
+                   sizes="(max-width: 1199px) 90vw, (min-width: 2048px) 1365px, 67vw"
+                   width="1280" height="658" loading="lazy" alt="FlyADE 编辑器左侧是 Atlas Web 文件树，右侧打开了 timeline.ts。">
+            </picture>
+            <figure class="return-terminal">
+              <picture>
+                <source media="(max-width: 599px)" srcset="../assets/return-terminal-detail.webp" width="800" height="262">
+                <img src="../assets/return-terminal.webp" width="1320" height="375" loading="lazy" alt="项目的 Claude Code 终端正在检查活动时间线。">
+              </picture>
+              <figcaption>返回终端</figcaption>
+            </figure>
+          </div>
+        </article>
+        <article class="capture-scene">
+          <div class="scene-copy">
+            <p class="flow-label">02 / 截图</p>
+            <h3>截图、标注，<br>发给智能体。</h3>
+            <p>截下屏幕，标出要讨论的位置，再将图片路径插入智能体终端。</p>
+            <ol class="capture-steps" aria-label="截图流程"><li>截图</li><li>标注</li><li>分享</li></ol>
+          </div>
+          <div class="scene-art capture-art">
+            <picture class="timeline-selection">
+              <source media="(max-width: 599px)" srcset="../assets/timeline-selection.webp" width="1588" height="564">
+              <img src="../assets/timeline-annotation-1200.webp" srcset="../assets/timeline-annotation-1200.webp 1200w, ../assets/timeline-annotation-2000.webp 2000w"
+                   sizes="(max-width: 1199px) 94vw, (min-width: 2048px) 1250px, 61vw" width="1200" height="664" loading="lazy"
+                   alt="活动时间线截图中，蓝线标出选区，红框和箭头指向筛选项，底部可见标注工具栏。">
+            </picture>
+            <div class="annotation-tools" role="img" aria-label="截图标注工具栏和调色板。"></div>
+            <figure class="path-feedback">
+              <picture>
+                <source media="(max-width: 599px)" srcset="../assets/terminal-path-detail.webp" width="1370" height="258">
+                <img src="../assets/terminal-path.webp" width="1760" height="212" loading="lazy" alt="终端提示符后已插入本地 PNG 路径，并显示插入成功提示。">
+              </picture>
+              <figcaption>截图路径已插入智能体终端</figcaption>
+            </figure>
+          </div>
+        </article>
+      </section>
+
+      <section id="sessions" aria-labelledby="sessions-title">
+        <header class="flow-header sessions-header">
+          <p class="flow-eyebrow">会话与交付文件</p>
+          <h2 id="sessions-title">接着上次的对话，<br>找到交付的文件。</h2>
+          <p class="flow-lead">在原来的智能体中继续会话，<br>直接打开它交付的文件。</p>
+        </header>
+        <div class="session-scenes">
+          <article class="history-column">
+            <h3 class="flow-label">01 / 查找历史会话</h3>
+            <p class="session-summary">按标题搜索，或按智能体筛选。</p>
+            <picture>
+              <source media="(max-width: 590px)" srcset="../assets/history-excerpt.webp" width="1280" height="663">
+              <img class="history-dialog" src="../assets/native-history.webp" width="1280" height="1340" loading="lazy" alt="Atlas Web 的原生会话记录，提供标题搜索、智能体筛选及每条会话的继续入口。">
+            </picture>
+            <div class="history-note"><strong>回到原生会话，保留之前的对话。</strong><p>直接使用智能体自己保存的历史记录。</p></div>
+          </article>
+          <div class="session-results">
+            <article class="resume-scene">
+              <h3 class="flow-label">02 / 在原智能体中继续</h3>
+              <p class="session-summary">带着原来的对话记录接着工作。</p>
+              <div class="resume-visual">
+                <picture>
+                  <source media="(max-width: 599px)" srcset="../assets/resumed-prompt.webp" width="1100" height="385">
+                  <img src="../assets/resumed-session.webp" width="1712" height="830" loading="lazy" alt="续接的 Atlas Mobile 会话中，Claude Code 显示了此前关于恢复当前项目的对话。">
+                </picture>
+              </div>
+            </article>
+            <article class="delivery-scene">
+              <h3 class="flow-label">03 / 打开交付文件</h3>
+              <p class="session-summary">直接打开结果，省去逐层查找文件夹。</p>
+              <div class="delivery-visual">
+                <img class="delivery-environment" src="../assets/delivery-session.webp" width="1350" height="423" loading="lazy" alt="">
+                <img class="delivery-dialog" src="../assets/delivered-files.webp" width="1024" height="430" loading="lazy" alt="活动 API 文档的交付面板列出 handoff 目录中的 activity-example.json 与 activity-pagination.md。">
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="worktrees" aria-labelledby="worktrees-title">
+        <header class="flow-header worktree-header">
+          <p class="flow-eyebrow">Git 工作树</p>
+          <h2 id="worktrees-title">任务并行，工作树独立。</h2>
+          <p class="flow-lead">为每个任务分配独立的分支和工作目录，并行修改时不会覆盖彼此的工作文件。</p>
+        </header>
+        <figure class="branch-diagram" aria-label="一个 Git 仓库与三个独立工作目录之间的关系示意图">
+          <figcaption class="repo-node">
+            <svg viewBox="0 0 44 32" fill="none" aria-hidden="true"><path d="M2 3h14l6 5h20v21H2z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
+            <span><strong>Atlas Web</strong><small>本地 Git 仓库</small></span>
+          </figcaption>
+          <ul class="branch-nodes">
+            <li><strong>原始工作区</strong><span class="branch-name">main</span><small>工作目录</small><span>atlas-web/</span></li>
+            <li><strong>活动时间线</strong><span class="branch-name">feat/activity-timeline</span><small>工作目录</small><span>…/activity-timeline/</span></li>
+            <li><strong>仪表盘筛选</strong><span class="branch-name">feat/dashboard-filters</span><small>工作目录</small><span>…/dashboard-filters/</span></li>
+          </ul>
+        </figure>
+        <div class="worktree-examples">
+          <figure class="picker-example">
+            <figcaption class="flow-label">创建 Git 工作树</figcaption>
+            <img src="../assets/worktree-picker.webp" width="1024" height="580" loading="lazy" alt="启动对话框中已选中创建 Git 工作树，并展开了基础分支列表。">
+            <p>启动智能体时选择基础分支。</p>
+          </figure>
+          <figure class="git-example">
+            <figcaption class="flow-label">实际 Git 工作树</figcaption>
+            <picture>
+              <source media="(max-width: 599px)" srcset="../assets/worktree-log.webp" width="880" height="346">
+              <img src="../assets/worktree-output.webp" width="1516" height="600" loading="lazy" alt="Atlas Web 的 Git 命令输出，列出 main、feat/activity-timeline 和 feat/dashboard-filters。">
+            </picture>
+          </figure>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="memory-chapter" id="ai-memory" aria-labelledby="memory-title">
+    <div class="canvas">
+      <div class="memory-copy">
+        <p class="end-kicker">AI 记忆</p>
+        <h2 id="memory-title">让智能体<br><span>记住经验。</span></h2>
+        <p class="memory-intro">保存项目知识、决策和偏好。下次开始会话，或换一个智能体时，仍可继续使用。</p>
+      </div>
+      <div class="memory-visual">
+        <img class="memory-orbit" src="../assets/memory-orbit.webp" width="1120" height="1050" loading="lazy" alt="金色星图展示已保存的项目记忆及其关联。">
+        <figure class="memory-decision">
+          <img src="../assets/memory-decision.webp" width="680" height="650" loading="lazy" alt="已保存的决策要求按工作空间时区归集活动，并关联了 15 条记忆。">
+          <figcaption>已保存的项目决策</figcaption>
+        </figure>
+      </div>
+      <div class="memory-knowledge">
+        <h3>智能体可以记住什么</h3>
+        <ul class="memory-types"><li style="--dot:#c99af9">偏好</li>
+<li style="--dot:#77b8ed">事实</li>
+<li style="--dot:#ef748a">事件</li>
+<li style="--dot:#56c8a8">流程</li>
+<li style="--dot:#e3b04c">项目状态</li>
+<li style="--dot:#64cbd1">决策</li>
+<li style="--dot:#b4dc58">观察</li>
+<li style="--dot:#e6a0c7">笔记</li></ul>
+        <div class="memory-shared">
+          <h3>换个智能体，也能接着用。</h3>
+          <p>让常用的智能体共享积累下来的项目知识。</p>
+          <ul aria-label="共享上下文的智能体"><li>Codex</li><li>Claude Code</li><li>Kimi</li><li>等</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="closing-chapter" id="agents" aria-labelledby="compatibility-title">
+    <div class="compatibility"><div class="canvas">
+      <p class="end-kicker">智能体兼容性</p>
+      <h2 id="compatibility-title">继续使用<br><span>你熟悉的智能体。</span></h2>
+      <p class="compatibility-intro">用自己的账号和智能体，<br>按熟悉的方式工作。</p>
+      <ul class="supported-agents"><li><span aria-hidden="true" style="--index:0"></span>Codex</li>
+<li><span aria-hidden="true" style="--index:1"></span>Claude Code</li>
+<li><span aria-hidden="true" style="--index:2"></span>Kimi Code</li>
+<li><span aria-hidden="true" style="--index:3"></span>OpenCode</li>
+<li><span aria-hidden="true" style="--index:4"></span>GitHub Copilot CLI</li>
+<li><span aria-hidden="true" style="--index:5"></span>Antigravity CLI</li>
+<li><span aria-hidden="true" style="--index:6"></span>ZCode</li>
+<li><span aria-hidden="true" style="--index:7"></span>Muse Code</li>
+<li><span aria-hidden="true" style="--index:8"></span>Pi</li>
+<li><span aria-hidden="true" style="--index:9"></span>Kiro CLI</li></ul>
+      <p class="agent-history">保留本地命令行工具、现有登录状态和原生会话记录。</p>
+    </div></div>
+    <div class="download-art" id="download">
+      <img class="clay-render" src="../assets/closing-render.webp" width="1672" height="941" loading="lazy" alt="">
+      <div class="canvas">
+        <div class="get-copy">
+          <p class="end-kicker">下载 FlyADE</p>
+          <h2>你的智能体，<br>同一个工作空间。</h2>
+          <p class="download-lead">把日常的 AI 工作集中到一处。</p>
+          <div class="download-actions">
+            <a class="get-build" data-build="" href="https://github.com/xpf0000/FlyADE/releases/latest"><span>下载 FlyADE</span> <b aria-hidden="true">↓</b></a>
+            <a class="get-repo" href="https://github.com/xpf0000/FlyADE">GitHub ↗</a>
+          </div>
+          <div class="platform-links"><span>支持平台：</span>
+            <a data-build="macos" href="https://github.com/xpf0000/FlyADE/releases/tag/v0.3.14">macOS ↗</a>
+            <a data-build="windows" href="https://github.com/xpf0000/FlyADE/releases/tag/v0.3.14">Windows ↗</a>
+            <a data-build="linux" href="https://github.com/xpf0000/FlyADE/releases/tag/v0.3.14">Linux ↗</a>
+          </div>
+        </div>
+        <footer class="closing-footer" aria-label="网站页脚">
+          <a class="footer-brand" href="#top"><img src="../assets/flyade.png" width="48" height="48" loading="lazy" alt="">FlyADE</a>
+          <p>面向 AI 智能体的桌面工作空间。</p>
+          <nav aria-label="页脚导航"><a href="https://github.com/xpf0000/FlyADE">GitHub</a><a href="https://github.com/xpf0000/FlyADE/blob/master/README.zh-CN.md#开始使用">文档</a><a href="https://github.com/xpf0000/FlyADE/issues">社区</a><a href="#top">返回顶部 ↑</a></nav>
+        </footer>
+      </div>
+    </div>
+    <dialog id="builds" aria-labelledby="build-title">
+      <form method="dialog"><button aria-label="关闭下载选项">×</button></form>
+      <h2 id="build-title">下载 FlyADE</h2>
+      <!-- release-options:start -->
+      <p><a href="https://github.com/xpf0000/FlyADE/releases/tag/v0.3.14">FlyADE v0.3.14 ↗</a></p>
+      <div class="build-options">
+        <div><h3 id="build-macos" tabindex="-1">macOS</h3>
+          <ul>
+            <li><a href="https://github.com/xpf0000/FlyADE/releases/download/v0.3.14/FlyADE-0.3.14-mac-arm64.dmg">Apple 芯片 · DMG</a></li>
+            <li><a href="https://github.com/xpf0000/FlyADE/releases/download/v0.3.14/FlyADE-0.3.14-mac-arm64.zip">Apple 芯片 · ZIP</a></li>
+            <li><a href="https://github.com/xpf0000/FlyADE/releases/download/v0.3.14/FlyADE-0.3.14-mac-x64.dmg">Intel · DMG</a></li>
+            <li><a href="https://github.com/xpf0000/FlyADE/releases/download/v0.3.14/FlyADE-0.3.14-mac-x64.zip">Intel · ZIP</a></li>
+          </ul>
+        </div>
+        <div><h3 id="build-windows" tabindex="-1">Windows</h3>
+          <ul>
+            <li><a href="https://github.com/xpf0000/FlyADE/releases/download/v0.3.14/FlyADE-Portable-0.3.14-win-x64.exe">x64 · 便携版</a></li>
+            <li><a href="https://github.com/xpf0000/FlyADE/releases/download/v0.3.14/FlyADE-Setup-0.3.14.exe">x64 · 安装版</a></li>
+          </ul>
+        </div>
+        <div><h3 id="build-linux" tabindex="-1">Linux</h3>
+          <ul>
+            <li><a href="https://github.com/xpf0000/FlyADE/releases/download/v0.3.14/FlyADE-0.3.14-linux-aarch64.rpm">ARM64 · RPM</a></li>
+            <li><a href="https://github.com/xpf0000/FlyADE/releases/download/v0.3.14/FlyADE-0.3.14-linux-amd64.deb">x64 · DEB</a></li>
+            <li><a href="https://github.com/xpf0000/FlyADE/releases/download/v0.3.14/FlyADE-0.3.14-linux-arm64.deb">ARM64 · DEB</a></li>
+            <li><a href="https://github.com/xpf0000/FlyADE/releases/download/v0.3.14/FlyADE-0.3.14-linux-x86_64.rpm">x64 · RPM</a></li>
+          </ul>
+        </div>
+      </div>
+      <!-- release-options:end -->
+      <a class="latest-build" href="https://github.com/xpf0000/FlyADE/releases/latest">在 GitHub 查看最新版本 ↗</a>
+    </dialog>
+  </section>
+  </main>
+  <dialog id="tour" aria-labelledby="tour-title">
+    <header><h2 id="tour-title">FlyADE 操作演示</h2>
+      <form method="dialog"><button aria-label="关闭视频">关闭</button></form>
+    </header>
+    <video controls playsinline preload="none" aria-label="FlyADE 项目工作流程演示">
+      <track kind="captions" srclang="zh-Hans" label="简体中文" src="../assets/flyade-tour.zh.vtt" default>
+    </video>
+    <p>演示中先选择关联项目，查看启动上下文，在终端运行路由检查，最后在编辑器中打开 README。</p>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5eadf">
+  <title>FlyADE — A desktop workspace for AI agents</title>
+  <meta name="description" content="Run Codex, Claude Code and other AI agents in one desktop workspace. Share project context, manage terminals and files, and resume sessions on macOS, Windows or Linux.">
+  <link rel="canonical" href="https://flyade.app/">
+  <link rel="alternate" hreflang="en" href="https://flyade.app/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://flyade.app/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://flyade.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FlyADE">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:title" content="FlyADE — A desktop workspace for AI agents">
+  <meta property="og:description" content="Run Codex, Claude Code and other AI agents in one desktop workspace. Share project context, manage terminals and files, and resume sessions on macOS, Windows or Linux.">
+  <meta property="og:url" content="https://flyade.app/">
+  <meta property="og:image" content="https://flyade.app/assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="FlyADE workspace with native agent terminals and its Attention queue.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FlyADE — A desktop workspace for AI agents">
+  <meta name="twitter:description" content="Run Codex, Claude Code and other AI agents in one desktop workspace. Share project context, manage terminals and files, and resume sessions on macOS, Windows or Linux.">
+  <meta name="twitter:image" content="https://flyade.app/assets/share.jpg">
+  <meta name="twitter:image:alt" content="FlyADE workspace with native agent terminals and its Attention queue.">
+  <script type="application/json" id="download-manifest">{
+  "schemaVersion": 1,
+  "version": "0.3.14",
+  "publishedAt": "2026-12-06T08:58:44Z",
+  "releaseUrl": "https://github.com/xpf0000/FlyADE/releases/tag/v0.3.14",
+  "assets": [
+    {
+      "platform": "macOS",
+      "arch": "arm64",
+      "type": "dmg",
+      "id": 840203754,
+      "name": "FlyADE-0.3.14-mac-arm64.dmg",
+      "size": 160383668,
+      "url": "https://github.com/xpf0000/FlyADE/releases/download/v0.3.14/FlyADE-0.3.14-mac-arm64.dmg",
+      "digest": "sha256:c365b5fc5e81ca7d0d38373153ae3d157bffed78be20c844fd9009aefa8a9d35"
+    },
+    {
+      "platform": "macOS",
+      "arch": "arm64",
+      "type": "zip",
+      "id": 840204230,
+      "name": "FlyADE-0.3.14-mac-arm64.zip",
+      "size": 154372760,
+      "url": "https://github.com/xpf0000/FlyADE/releases/download/v0.3.14/FlyADE-0.3.14-mac-arm64.zip",
+      "digest": "sha256:36aafe72183da563b3d4f379dba46e851d9d79943c4029d08dc11fcdfc0c54b6"
+    },
+    {
+      "platform": "macOS",
+      "arch": "x64",
+      "type": "dmg",
+      "id": 840204248,
+      "name": "FlyADE-0.3.14-mac-x64.dmg",
+      "size": 166422858,
+      "url": "https://github.com/xpf0000/FlyADE/releases/download/v0.3.14/FlyADE-0.3.14-mac-x64.dmg",
+      "digest": "sha256:9abf2db1cc20c0ba96a89d9648417e20202ba6c24e12d44915a5a2d01d6f3faa"
+    },
+    {
+      "platform": "macOS",
+      "arch": "x64",
+      "type": "zip",
+      "id": 840204266,
+      "name": "FlyADE-0.3.14-mac-x64.zip",
+      "size": 160391322,
+      "url": "https://github.com/xpf0000/FlyADE/releases/download/v0.3.14/FlyADE-0.3.14-mac-x64.zip",
+      "digest": "sha256:e3b0cfac7217921f07b7baf697d6fe80f61554b85f91e439c1dfc2d351e3792a"
+    },
+    {
+      "platform": "Windows",
+      "arch": "x64",
+      "type": "portable",
+      "id": 840204288,
+      "name": "FlyADE-Portable-0.3.14-win-x64.exe",
+      "size": 133632887,
+      "url": "https://github.com/xpf0000/FlyADE/releases/download/v0.3.14/FlyADE-Portable-0.3.14-win-x64.exe",
+      "digest": "sha256:94bba07fcab3640e40a38573d8065a4298e2c21530c5fb8979a2b92e51429bdf"
+    },
+    {
+      "platform": "Windows",
+      "arch": "x64",
+      "type": "installer",
+      "id": 840204325,
+      "name": "FlyADE-Setup-0.3.14.exe",
+      "size": 155314952,
+      "url": "https://github.com/xpf0000/FlyADE/releases/download/v0.3.14/FlyADE-Setup-0.3.14.exe",
+      "digest": "sha256:ac348f39834a90650acf6342a1d92154f6c277153f1017d95879839e267f37b7"
+    },
+    {
+      "platform": "Linux",
+      "arch": "arm64",
+      "type": "rpm",
+      "id": 840203752,
+      "name": "FlyADE-0.3.14-linux-aarch64.rpm",
+      "size": 106019457,
+      "url": "https://github.com/xpf0000/FlyADE/releases/download/v0.3.14/FlyADE-0.3.14-linux-aarch64.rpm",
+      "digest": "sha256:3f8ef0309d3a98ee7dc6204f2c38e60cd61d41b52b8ae579b3085c6ebd0bcfd9"
+    },
+    {
+      "platform": "Linux",
+      "arch": "x64",
+      "type": "deb",
+      "id": 840203753,
+      "name": "FlyADE-0.3.14-linux-amd64.deb",
+      "size": 127412400,
+      "url": "https://github.com/xpf0000/FlyADE/releases/download/v0.3.14/FlyADE-0.3.14-linux-amd64.deb",
+      "digest": "sha256:bb867a7238064c991c6c9a88d44b27604a5f813d05b46071b481324b720d15da"
+    },
+    {
+      "platform": "Linux",
+      "arch": "arm64",
+      "type": "deb",
+      "id": 840203749,
+      "name": "FlyADE-0.3.14-linux-arm64.deb",
+      "size": 122277336,
+      "url": "https://github.com/xpf0000/FlyADE/releases/download/v0.3.14/FlyADE-0.3.14-linux-arm64.deb",
+      "digest": "sha256:7ddcb4436bfa806117f9179dff91f76800ff405b4cc6adac1ebe440c9806e03b"
+    },
+    {
+      "platform": "Linux",
+      "arch": "x64",
+      "type": "rpm",
+      "id": 840203747,
+      "name": "FlyADE-0.3.14-linux-x86_64.rpm",
+      "size": 111083905,
+      "url": "https://github.com/xpf0000/FlyADE/releases/download/v0.3.14/FlyADE-0.3.14-linux-x86_64.rpm",
+      "digest": "sha256:e7f1c3cbd2193038db787b6a7125389be981395ea2fa188e87dcf1376a63a1d1"
+    }
+  ]
+}</script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://flyade.app/#app",
+  "name": "FlyADE",
+  "url": "https://flyade.app/",
+  "description": "Run Codex, Claude Code and other AI agents in one desktop workspace. Share project context, manage terminals and files, and resume sessions on macOS, Windows or Linux.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": [
+    "macOS",
+    "Windows",
+    "Linux"
+  ],
+  "softwareVersion": "0.3.14",
+  "downloadUrl": "https://github.com/xpf0000/FlyADE/releases/tag/v0.3.14",
+  "license": "https://github.com/xpf0000/FlyADE/blob/v0.3.14/LICENSE",
+  "image": "https://flyade.app/assets/share.jpg",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://flyade.app/",
+    "name": "FlyADE — A desktop workspace for AI agents",
+    "inLanguage": "en"
+  }
+}</script>
+  <link rel="icon" href="assets/flyade.png">
+  <link rel="preload" as="image" media="(max-width: 590px)" imagesrcset="assets/workspace-800.webp 800w, assets/workspace-1080.webp 1080w, assets/workspace-1280.webp 1280w, assets/workspace-2400.webp 2400w" imagesizes="91vw" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="workflow.css">
+  <link rel="stylesheet" href="closing.css">
+  <script src="downloads.js" defer></script>
+  <link rel="preload" as="image" media="(min-width: 1200px)" href="assets/intro-art.webp" fetchpriority="high">
+  <link rel="preload" as="image" media="(max-width: 1199px)" href="assets/intro-mobile.webp">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <main>
+  <div class="region-intro" id="top">
+    <div class="region-art" aria-hidden="true"></div>
+    <div class="canvas">
+      <header class="masthead">
+        <a class="brand" href="#top" aria-label="FlyADE home"><img src="assets/flyade.png" alt="" width="48" height="48">FlyADE</a>
+        <nav aria-label="Main navigation">
+          <a href="#product">Product</a>
+          <a href="https://github.com/xpf0000/FlyADE/blob/master/README.md#getting-started">Docs</a>
+          <a href="https://github.com/xpf0000/FlyADE/issues">Community</a>
+          <a href="zh/" lang="zh-Hans" hreflang="zh-Hans">中文</a>
+        </nav>
+        <a class="button primary nav-download" href="#download">Get FlyADE <span aria-hidden="true">↗</span></a>
+      </header>
+      <div id="main" tabindex="-1">
+        <section class="hero" aria-labelledby="headline">
+          <div class="hero-copy">
+            <h1 id="headline">A desktop workspace<br>for <span>AI agents.</span></h1>
+            <p class="intro"><span>Bring projects, terminals, files, and multiple</span> <span>AI agents into one place, so you can go from</span> <span>idea to result without the tool sprawl.</span></p>
+            <div class="actions">
+              <a class="button primary" href="#download">Get FlyADE <span aria-hidden="true">↗</span></a>
+              <a class="button secondary" id="tour-link" href="assets/flyade-tour.mp4">See it in action</a>
+            </div>
+            <ul class="features" aria-label="Workspace features">
+              <li>
+                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m2 9 13-6 15 7-13 7L2 10Zm0 8 15 7 13-7M2 23l15 7 13-7"/></svg>
+                <span>Projects &amp;<br>context</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m3 5 11 10L3 26m17 0h10"/></svg>
+                <span>Multiple<br>AI agents</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="25" rx="2"/><circle cx="11" cy="11" r="2"/><path d="m5 25 8-8 4 4 7-8 4 3"/></svg>
+                <span>Files &amp;<br>screenshots</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 23c3-2 3-6 4-11 1-4 3-7 8-7s8 3 9 7c1 5 1 9 4 11H4Zm9 5c1 3 5 3 6 0M14 4h4"/></svg>
+                <span>Approvals &amp;<br>attention</span>
+              </li>
+            </ul>
+          </div>
+          <div class="artwork" role="group" aria-label="FlyADE workspace preview">
+            <div class="workspace">
+              <picture>
+                <source media="(max-width: 590px)" sizes="91vw" srcset="assets/workspace-800.webp 800w, assets/workspace-1080.webp 1080w, assets/workspace-1280.webp 1280w, assets/workspace-2400.webp 2400w">
+                <img src="assets/workspace-1280.webp"
+                   srcset="assets/workspace-800.webp 800w, assets/workspace-1280.webp 1280w, assets/workspace-2400.webp 2400w"
+                   sizes="(max-width: 1199px) 91vw, (min-width: 2048px) 1229px, 60vw"
+                   width="3200" height="2000" fetchpriority="high"
+                   alt="FlyADE workspace with Codex and Claude Code running side by side in two Atlas projects.">
+              </picture>
+            </div>
+            <img class="attention" src="assets/attention.webp" width="590" height="570"
+                 alt="Attention queue showing a completed turn, a reply request, and an approval request.">
+          </div>
+        </section>
+
+        <section class="friction" id="product" aria-labelledby="friction-title">
+          <header class="friction-header">
+            <p class="eyebrow">The everyday problem</p>
+            <h2 class="chapter-title" id="friction-title">Too many windows.<br>Too much switching.</h2>
+            <p class="friction-summary">Multiple agents, scattered files,<br> repeated project context.<br> The little things add up.</p>
+          </header>
+          <div class="tool-comparison">
+            <figure class="scattered-tools">
+              <div class="scattered-stack">
+                <img class="claude-tool" src="assets/friction-claude.webp" width="1000" height="578" loading="lazy" alt="Claude Code reviewing the Atlas activity timeline.">
+                <img class="codex-tool" src="assets/friction-codex.webp" width="960" height="507" loading="lazy" alt="Codex investigating refresh token rotation in a separate terminal.">
+                <img class="editor-tool" src="assets/friction-editor.webp" width="1152" height="702" loading="lazy" alt="The timeline TypeScript file open in a light code editor.">
+                <img class="tree-tool" src="assets/friction-tree.webp" width="474" height="840" loading="lazy" alt="The Atlas Web project file tree.">
+              </div>
+              <figcaption>Scattered tools</figcaption>
+            </figure>
+            <svg class="comparison-arrow" viewBox="0 0 84 34" fill="none" aria-hidden="true"><path d="M2 17h76M63 3l16 14-16 14" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <figure class="unified-tools">
+              <div class="unified-visual">
+                <img src="assets/active-workspace-960.webp"
+                     srcset="assets/active-workspace-960.webp 960w, assets/active-workspace-1760.webp 1760w"
+                     sizes="(max-width: 1199px) 90vw, (min-width: 2048px) 875px, 42.7vw"
+                     width="1760" height="1100" loading="lazy" alt="One FlyADE window with Atlas projects, the file tree, a running terminal, and the Attention queue.">
+              </div>
+              <figcaption>One workspace</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="project-context" id="project-context" aria-labelledby="context-title">
+          <div class="context-copy">
+            <p class="eyebrow">Project context</p>
+            <h2 class="chapter-title" id="context-title">Give AI agents<br> the right project<br> context.</h2>
+            <p class="context-summary">Organize your projects, connect related repositories, and reuse project descriptions across agents.</p>
+            <ul class="context-benefits">
+              <li><strong>Organize your projects</strong><span>Keep project information in one place.</span></li>
+              <li><strong>Connect related projects</strong><span>Show how repositories fit together.</span></li>
+              <li><strong>Reuse project context</strong><span>Start sessions without repeating yourself.</span></li>
+            </ul>
+          </div>
+          <div class="context-layers">
+            <picture class="project-overview">
+              <source media="(max-width: 590px)" srcset="assets/project-description.webp" width="1520" height="448">
+              <img src="assets/project-overview.webp" width="2000" height="745" loading="lazy" alt="Atlas Web project overview with its repository path and a description of how it uses Atlas API and Atlas UI.">
+            </picture>
+            <img class="related-projects" src="assets/related-projects.webp" width="932" height="396" loading="lazy" alt="Related projects picker with Atlas API, Atlas UI and Atlas Docs selected.">
+            <figure class="context-preview">
+              <picture>
+                <source media="(max-width: 590px)" srcset="assets/context-excerpt.webp" width="1024" height="675">
+                <img src="assets/context-preview.webp" width="1024" height="862" loading="lazy" alt="Project context for Atlas Web with its working directory, description, and related Atlas API project.">
+              </picture>
+              <figcaption>Project context preview</figcaption>
+            </figure>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+  <div class="agent-region">
+    <img class="agent-material" src="assets/agent-material.webp" width="1536" height="1024" loading="lazy" alt="">
+    <div class="agent-canvas">
+      <section class="agent-workspace" id="agent-workspace" aria-labelledby="agent-title">
+        <header class="agent-heading">
+          <p class="agent-eyebrow">Agent workspace</p>
+          <h2 id="agent-title">Run multiple AI agents, <span>side by side.</span></h2>
+          <p class="agent-intro">Use Claude Code, Codex, Kimi, and other AI CLIs in their native terminals. <span>Keep every session organized across projects and tasks.</span></p>
+        </header>
+        <div class="agent-stage">
+          <figure class="session-window">
+            <figcaption class="tech-label">Project-based sessions</figcaption>
+            <picture>
+              <source media="(max-width: 590px)" srcset="assets/sessions-header.webp" width="1248" height="423">
+              <img src="assets/workspace-1280.webp" srcset="assets/workspace-800.webp 800w, assets/workspace-1280.webp 1280w, assets/workspace-2400.webp 2400w"
+                 sizes="(max-width: 1199px) 88vw, (min-width: 2048px) 1681px, 82.1vw"
+                 width="3200" height="2000" loading="lazy"
+                 alt="FlyADE workspace with the Atlas project sidebar and its running sessions.">
+            </picture>
+          </figure>
+          <figure class="split-window">
+            <figcaption class="tech-label">Split terminals</figcaption>
+            <picture>
+              <source media="(max-width: 1199px)" srcset="assets/split-detail.webp" width="800" height="830">
+              <img src="assets/split-1440.webp" srcset="assets/split-1440.webp 1440w, assets/split-2140.webp 2140w"
+                   sizes="(min-width: 2048px) 1631px, 79.7vw" width="2140" height="1500" loading="lazy"
+                   alt="Codex inspects token rotation in Atlas API while Claude Code groups the Atlas Web activity timeline by day.">
+            </picture>
+          </figure>
+          <p class="cli-annotation"><span class="tech-label">Native CLI</span>Your existing tools.</p>
+        </div>
+      </section>
+      <section class="agent-attention" id="attention" aria-labelledby="attention-title">
+        <header class="attention-heading">
+          <p class="agent-eyebrow">Attention</p>
+          <h2 id="attention-title">Know when your <span>agents need you.</span></h2>
+          <p class="attention-intro">Stop checking every terminal. See approvals, questions, and completed turns in one place.</p>
+        </header>
+        <div class="attention-scene">
+          <img class="queue-environment" src="assets/attention-environment.webp" width="1004" height="1174" loading="lazy" alt="">
+          <img class="queue-detail" src="assets/attention.webp" width="590" height="570" loading="lazy"
+               alt="Attention queue. Activity API reference in Atlas Docs, turn completed. Dashboard filters in Atlas Admin, reply requested. Refresh token rotation in Atlas API, approval required.">
+        </div>
+        <dl class="attention-states">
+          <div><dt>Turn completed</dt><dd>Pick up the result when it’s ready.</dd></div>
+          <div><dt>Reply requested</dt><dd>Answer an agent when it needs input.</dd></div>
+          <div><dt>Approval required</dt><dd>Review an action before it runs.</dd></div>
+        </dl>
+      </section>
+    </div>
+  </div>
+  <div class="workflow">
+    <img class="workflow-material" src="assets/workflow-material.webp" loading="lazy" width="1024" height="2454" alt="">
+    <div class="workflow-canvas">
+      <section id="files" aria-labelledby="files-title">
+        <header class="flow-header files-header">
+          <p class="flow-eyebrow">Files &amp; screenshots</p>
+          <h2 id="files-title">Keep your files and<br> <span>agents together.</span></h2>
+          <p class="flow-lead"><span class="copy-line">Edit files, preview documents,</span> <span class="copy-line">and capture screenshots without</span> <span class="copy-line">jumping between apps.</span></p>
+        </header>
+        <article class="files-scene">
+          <div class="scene-copy">
+            <p class="flow-label">01 / Files</p>
+            <h3><span class="copy-line">Edit files alongside</span> <span class="copy-line">your agents.</span></h3>
+            <p><span class="copy-line">Browse project files, edit code,</span> <span class="copy-line">and preview Markdown. Return</span> <span class="copy-line">to your agent when you’re ready.</span></p>
+          </div>
+          <div class="scene-art editor-art">
+            <picture class="file-editor">
+              <source media="(max-width: 599px)" srcset="assets/file-editor-detail.webp" width="1250" height="825">
+              <img src="assets/file-editor-1280.webp" srcset="assets/file-editor-1280.webp 1280w, assets/file-editor-2080.webp 2080w"
+                   sizes="(max-width: 1199px) 90vw, (min-width: 2048px) 1365px, 67vw"
+                   width="1280" height="658" loading="lazy" alt="Atlas Web project tree beside the open timeline.ts file in FlyADE’s code editor.">
+            </picture>
+            <figure class="return-terminal">
+              <picture>
+                <source media="(max-width: 599px)" srcset="assets/return-terminal-detail.webp" width="800" height="262">
+                <img src="assets/return-terminal.webp" width="1320" height="375" loading="lazy" alt="The project’s Claude Code terminal, reviewing the activity timeline.">
+              </picture>
+              <figcaption>Back to terminal</figcaption>
+            </figure>
+          </div>
+        </article>
+        <article class="capture-scene">
+          <div class="scene-copy">
+            <p class="flow-label">02 / Screenshots</p>
+            <h3><span class="copy-line">Capture, annotate,</span> <span class="copy-line">and share.</span></h3>
+            <p><span class="copy-line">Capture what you see, mark the</span> <span class="copy-line">exact area, and send the screenshot</span> <span class="copy-line">path to your agent.</span></p>
+            <ol class="capture-steps" aria-label="Screenshot workflow"><li>Capture</li><li>Annotate</li><li>Share</li></ol>
+          </div>
+          <div class="scene-art capture-art">
+            <picture class="timeline-selection">
+              <source media="(max-width: 599px)" srcset="assets/timeline-selection.webp" width="1588" height="564">
+              <img src="assets/timeline-annotation-1200.webp" srcset="assets/timeline-annotation-1200.webp 1200w, assets/timeline-annotation-2000.webp 2000w"
+                   sizes="(max-width: 1199px) 94vw, (min-width: 2048px) 1250px, 61vw" width="1200" height="664" loading="lazy"
+                   alt="Activity timeline capture with a blue selection boundary, red box and arrow marking the filters, and the annotation toolbar.">
+            </picture>
+            <div class="annotation-tools" role="img" aria-label="Screenshot annotation toolbar and color palette."></div>
+            <figure class="path-feedback">
+              <picture>
+                <source media="(max-width: 599px)" srcset="assets/terminal-path-detail.webp" width="1370" height="258">
+                <img src="assets/terminal-path.webp" width="1760" height="212" loading="lazy" alt="A local PNG path at the terminal prompt and the confirmation “Screenshot path inserted.”">
+              </picture>
+              <figcaption>Screenshot path inserted into the agent terminal</figcaption>
+            </figure>
+          </div>
+        </article>
+      </section>
+
+      <section id="sessions" aria-labelledby="sessions-title">
+        <header class="flow-header sessions-header">
+          <p class="flow-eyebrow">Sessions &amp; deliverables</p>
+          <h2 id="sessions-title">Resume your sessions.<br> Find your results.</h2>
+          <p class="flow-lead">Continue in the original agent.<br> Open the files it delivered.</p>
+        </header>
+        <div class="session-scenes">
+          <article class="history-column">
+            <h3 class="flow-label">01 / Find a past session</h3>
+            <p class="session-summary">Search by title or agent.</p>
+            <picture>
+              <source media="(max-width: 590px)" srcset="assets/history-excerpt.webp" width="1280" height="663">
+              <img class="history-dialog" src="assets/native-history.webp" width="1280" height="1340" loading="lazy" alt="Native session history for Atlas Web, with title search, agent filter, and a Resume action for each session.">
+            </picture>
+            <div class="history-note"><strong>Resume native sessions, with their original history.</strong><p>Keep using the history your agents already save.</p></div>
+          </article>
+          <div class="session-results">
+            <article class="resume-scene">
+              <h3 class="flow-label">02 / Resume in the original agent</h3>
+              <p class="session-summary">Continue with the native conversation history.</p>
+              <div class="resume-visual">
+                <picture>
+                  <source media="(max-width: 599px)" srcset="assets/resumed-prompt.webp" width="1100" height="385">
+                  <img src="assets/resumed-session.webp" width="1712" height="830" loading="lazy" alt="Resumed Atlas Mobile Claude Code session showing its previous conversation about restoring the active project.">
+                </picture>
+              </div>
+            </article>
+            <article class="delivery-scene">
+              <h3 class="flow-label">03 / Open the delivered files</h3>
+              <p class="session-summary">Find the output without searching through folders.</p>
+              <div class="delivery-visual">
+                <img class="delivery-environment" src="assets/delivery-session.webp" width="1350" height="423" loading="lazy" alt="">
+                <img class="delivery-dialog" src="assets/delivered-files.webp" width="1024" height="430" loading="lazy" alt="Delivered files for Activity API reference, including activity-example.json and activity-pagination.md in the handoff folder.">
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="worktrees" aria-labelledby="worktrees-title">
+        <header class="flow-header worktree-header">
+          <p class="flow-eyebrow">Git worktrees</p>
+          <h2 id="worktrees-title">Parallel tasks. Separate worktrees.</h2>
+          <p class="flow-lead">Give each task its own branch and working directory. Work in parallel without overwriting each other’s working files.</p>
+        </header>
+        <figure class="branch-diagram" aria-label="Conceptual diagram of one Git repository and three separate working directories">
+          <figcaption class="repo-node">
+            <svg viewBox="0 0 44 32" fill="none" aria-hidden="true"><path d="M2 3h14l6 5h20v21H2z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
+            <span><strong>Atlas Web</strong><small>Local Git repository</small></span>
+          </figcaption>
+          <ul class="branch-nodes">
+            <li><strong>Original workspace</strong><span class="branch-name">main</span><small>Working directory</small><span>atlas-web/</span></li>
+            <li><strong>Activity timeline</strong><span class="branch-name">feat/activity-timeline</span><small>Working directory</small><span>…/activity-timeline/</span></li>
+            <li><strong>Dashboard filters</strong><span class="branch-name">feat/dashboard-filters</span><small>Working directory</small><span>…/dashboard-filters/</span></li>
+          </ul>
+        </figure>
+        <div class="worktree-examples">
+          <figure class="picker-example">
+            <figcaption class="flow-label">Create a Git worktree</figcaption>
+            <img src="assets/worktree-picker.webp" width="1024" height="580" loading="lazy" alt="Launch dialog with Create a Git worktree selected and the expanded Base branch picker.">
+            <p>Choose the base branch when starting an agent.</p>
+          </figure>
+          <figure class="git-example">
+            <figcaption class="flow-label">Real Git worktrees</figcaption>
+            <picture>
+              <source media="(max-width: 599px)" srcset="assets/worktree-log.webp" width="880" height="346">
+              <img src="assets/worktree-output.webp" width="1516" height="600" loading="lazy" alt="Git terminal output for Atlas Web showing main, feat/activity-timeline and feat/dashboard-filters.">
+            </picture>
+          </figure>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="memory-chapter" id="ai-memory" aria-labelledby="memory-title">
+    <div class="canvas">
+      <div class="memory-copy">
+        <p class="end-kicker">AI Memory</p>
+        <h2 id="memory-title">Give your<br> agents a<br> <span>memory.</span></h2>
+        <p class="memory-intro">Save project knowledge, decisions, and preferences. Reuse them across sessions and agents.</p>
+      </div>
+      <div class="memory-visual">
+        <img class="memory-orbit" src="assets/memory-orbit.webp" width="1120" height="1050" loading="lazy" alt="Golden graph of connections between saved project memories.">
+        <figure class="memory-decision">
+          <img src="assets/memory-decision.webp" width="680" height="650" loading="lazy" alt="Saved decision to group activity by the workspace time zone, with 15 related memories.">
+          <figcaption>A saved project decision</figcaption>
+        </figure>
+      </div>
+      <div class="memory-knowledge">
+        <h3>What your agents can remember</h3>
+        <ul class="memory-types"><li style="--dot:#c99af9">Preference</li>
+<li style="--dot:#77b8ed">Fact</li>
+<li style="--dot:#ef748a">Event</li>
+<li style="--dot:#56c8a8">Procedure</li>
+<li style="--dot:#e3b04c">Project state</li>
+<li style="--dot:#64cbd1">Decision</li>
+<li style="--dot:#b4dc58">Observation</li>
+<li style="--dot:#e6a0c7">Note</li></ul>
+        <div class="memory-shared">
+          <h3>Different agents. Shared knowledge.</h3>
+          <p>Reuse useful context with the agents you already use.</p>
+          <ul aria-label="Agents sharing context"><li>Codex</li><li>Claude Code</li><li>Kimi</li><li>and more</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="closing-chapter" id="agents" aria-labelledby="compatibility-title">
+    <div class="compatibility"><div class="canvas">
+      <p class="end-kicker">Works with your agents</p>
+      <h2 id="compatibility-title">Works with the agents<br> <span>you already use.</span></h2>
+      <p class="compatibility-intro">Your agents. Your accounts.<br> Your existing workflow.</p>
+      <ul class="supported-agents"><li><span aria-hidden="true" style="--index:0"></span>Codex</li>
+<li><span aria-hidden="true" style="--index:1"></span>Claude Code</li>
+<li><span aria-hidden="true" style="--index:2"></span>Kimi Code</li>
+<li><span aria-hidden="true" style="--index:3"></span>OpenCode</li>
+<li><span aria-hidden="true" style="--index:4"></span>GitHub Copilot CLI</li>
+<li><span aria-hidden="true" style="--index:5"></span>Antigravity CLI</li>
+<li><span aria-hidden="true" style="--index:6"></span>ZCode</li>
+<li><span aria-hidden="true" style="--index:7"></span>Muse Code</li>
+<li><span aria-hidden="true" style="--index:8"></span>Pi</li>
+<li><span aria-hidden="true" style="--index:9"></span>Kiro CLI</li></ul>
+      <p class="agent-history">Keep your local CLIs, existing sign-in, and native session history.</p>
+    </div></div>
+    <div class="download-art" id="download">
+      <img class="clay-render" src="assets/closing-render.webp" width="1672" height="941" loading="lazy" alt="">
+      <div class="canvas">
+        <div class="get-copy">
+          <p class="end-kicker">Get FlyADE</p>
+          <h2>Your agents.<br> One workspace.</h2>
+          <p class="download-lead">Bring your everyday AI workflow together.</p>
+          <div class="download-actions">
+            <a class="get-build" data-build="" href="https://github.com/xpf0000/FlyADE/releases/latest"><span>Download FlyADE</span> <b aria-hidden="true">↓</b></a>
+            <a class="get-repo" href="https://github.com/xpf0000/FlyADE">GitHub ↗</a>
+          </div>
+          <div class="platform-links"><span>Platforms:</span>
+            <a data-build="macos" href="https://github.com/xpf0000/FlyADE/releases/tag/v0.3.14">macOS ↗</a>
+            <a data-build="windows" href="https://github.com/xpf0000/FlyADE/releases/tag/v0.3.14">Windows ↗</a>
+            <a data-build="linux" href="https://github.com/xpf0000/FlyADE/releases/tag/v0.3.14">Linux ↗</a>
+          </div>
+        </div>
+        <footer class="closing-footer" aria-label="Site footer">
+          <a class="footer-brand" href="#top"><img src="assets/flyade.png" width="48" height="48" loading="lazy" alt="">FlyADE</a>
+          <p>A desktop workspace for AI agents.</p>
+          <nav aria-label="Footer"><a href="https://github.com/xpf0000/FlyADE">GitHub</a><a href="https://github.com/xpf0000/FlyADE/blob/master/README.md#getting-started">Docs</a><a href="https://github.com/xpf0000/FlyADE/issues">Community</a><a href="#top">Back to top ↑</a></nav>
+        </footer>
+      </div>
+    </div>
+    <dialog id="builds" aria-labelledby="build-title">
+      <form method="dialog"><button aria-label="Close downloads">×</button></form>
+      <h2 id="build-title">Download FlyADE</h2>
+      <!-- release-options:start -->
+      <p><a href="https://github.com/xpf0000/FlyADE/releases/tag/v0.3.14">FlyADE v0.3.14 ↗</a></p>
+      <div class="build-options">
+        <div><h3 id="build-macos" tabindex="-1">macOS</h3>
+          <ul>
+            <li><a href="https://github.com/xpf0000/FlyADE/releases/download/v0.3.14/FlyADE-0.3.14-mac-arm64.dmg">Apple silicon · DMG</a></li>
+            <li><a href="https://github.com/xpf0000/FlyADE/releases/download/v0.3.14/FlyADE-0.3.14-mac-arm64.zip">Apple silicon · ZIP</a></li>
+            <li><a href="https://github.com/xpf0000/FlyADE/releases/download/v0.3.14/FlyADE-0.3.14-mac-x64.dmg">Intel · DMG</a></li>
+            <li><a href="https://github.com/xpf0000/FlyADE/releases/download/v0.3.14/FlyADE-0.3.14-mac-x64.zip">Intel · ZIP</a></li>
+          </ul>
+        </div>
+        <div><h3 id="build-windows" tabindex="-1">Windows</h3>
+          <ul>
+            <li><a href="https://github.com/xpf0000/FlyADE/releases/download/v0.3.14/FlyADE-Portable-0.3.14-win-x64.exe">x64 · Portable</a></li>
+            <li><a href="https://github.com/xpf0000/FlyADE/releases/download/v0.3.14/FlyADE-Setup-0.3.14.exe">x64 · Installer</a></li>
+          </ul>
+        </div>
+        <div><h3 id="build-linux" tabindex="-1">Linux</h3>
+          <ul>
+            <li><a href="https://github.com/xpf0000/FlyADE/releases/download/v0.3.14/FlyADE-0.3.14-linux-aarch64.rpm">ARM64 · RPM</a></li>
+            <li><a href="https://github.com/xpf0000/FlyADE/releases/download/v0.3.14/FlyADE-0.3.14-linux-amd64.deb">x64 · DEB</a></li>
+            <li><a href="https://github.com/xpf0000/FlyADE/releases/download/v0.3.14/FlyADE-0.3.14-linux-arm64.deb">ARM64 · DEB</a></li>
+            <li><a href="https://github.com/xpf0000/FlyADE/releases/download/v0.3.14/FlyADE-0.3.14-linux-x86_64.rpm">x64 · RPM</a></li>
+          </ul>
+        </div>
+      </div>
+      <!-- release-options:end -->
+      <a class="latest-build" href="https://github.com/xpf0000/FlyADE/releases/latest">Latest release on GitHub ↗</a>
+    </dialog>
+  </section>
+  </main>
+  <dialog id="tour" aria-labelledby="tour-title">
+    <header><h2 id="tour-title">See FlyADE in action</h2>
+      <form method="dialog"><button aria-label="Close video">Close</button></form>
+    </header>
+    <video controls playsinline preload="none" aria-label="FlyADE project workflow demonstration">
+      <track kind="captions" srclang="en" label="English" src="assets/flyade-tour.vtt" default>
+    </video>
+    <p>Choose a related project, review the launch context, run route checks in a terminal, then open the README in the editor.</p>
+  </dialog>
+</body>
+</html>

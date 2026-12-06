@@ -1,3 +1,13 @@
 .DS_Store
 node_modules/
 test-results/
+.wrangler/
+
+# Local design handoffs, review evidence and working copies
+/FlyADE-V*-Design-Package*/
+/review/
+/tmp/
+/FlyADE-V*-Design-Package*.zip
+__pycache__/
+CODEX-PROMPT.md
+/FlyADE-V*-review.zip

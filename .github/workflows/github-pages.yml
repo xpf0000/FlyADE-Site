@@ -1,0 +1,75 @@
+name: Publish the static site to GitHub Pages
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'v5.1/**'
+      - 'scripts/**'
+      - '.github/workflows/github-pages.yml'
+  workflow_dispatch:
+  workflow_call:
+
+permissions: {}
+
+concurrency:
+  group: flyade-github-pages
+  cancel-in-progress: false
+
+jobs:
+  package:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      enabled: ${{ steps.source.outputs.enabled }}
+    steps:
+      - name: Check the configured publication source
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          response="$RUNNER_TEMP/pages-settings.json"
+          status=$(curl --silent --show-error --output "$response" --write-out '%{http_code}' \
+            -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/pages")
+          case "$status" in
+            200) enabled=$(jq -er '.build_type' "$response")
+                 if [[ "$enabled" == workflow ]]; then
+                   echo 'enabled=true' >> "$GITHUB_OUTPUT"
+                   echo "base_path=$(jq -er '.html_url' "$response" | python3 -c 'import sys, urllib.parse; print(urllib.parse.urlsplit(sys.stdin.read().strip()).path)')" >> "$GITHUB_OUTPUT"
+                   exit 0
+                 fi ;;
+            404) ;;
+            *) echo "GitHub Pages settings returned HTTP $status"; exit 1 ;;
+          esac
+          echo 'enabled=false' >> "$GITHUB_OUTPUT"
+          echo 'Skipped. Select GitHub Actions as the Pages source to enable this mirror.' >> "$GITHUB_STEP_SUMMARY"
+      - if: steps.source.outputs.enabled == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - if: steps.source.outputs.enabled == 'true'
+        env:
+          BASE_PATH: ${{ steps.source.outputs.base_path }}
+        run: python3 scripts/prepare_github_pages.py "$RUNNER_TEMP/flyade-pages" --base-path "$BASE_PATH"
+      - if: steps.source.outputs.enabled == 'true'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ${{ runner.temp }}/flyade-pages
+
+  deploy:
+    needs: package
+    if: needs.package.outputs.enabled == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy the validated artifact
+        id: deployment
+        uses: actions/deploy-pages@v5

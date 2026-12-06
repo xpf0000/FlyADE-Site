@@ -1,0 +1,79 @@
+name: Verify and refresh FlyADE downloads
+on:
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stable-download-manifest
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.compare.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -v
+      - run: python3 scripts/check_production.py
+      - name: Read the current public release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/update_downloads.py
+      - id: compare
+        run: |
+          python3 scripts/check_production.py
+          if git diff --quiet -- v5.1/index.html v5.1/zh/index.html; then
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+            echo 'Downloads are current.' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+            echo 'Release update available. Enable FLYADE_DOWNLOAD_SYNC or run the local updater.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+  publish-manifest:
+    needs: verify
+    outputs:
+      updated: ${{ steps.refresh.outputs.updated }}
+    if: needs.verify.outputs.changed == 'true' && vars.FLYADE_DOWNLOAD_SYNC == 'enabled'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - name: Refresh the latest branch and commit both localized pages
+        id: refresh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -m unittest discover -s tests -v
+          python3 scripts/check_production.py
+          python3 scripts/update_downloads.py
+          python3 scripts/check_production.py
+          if ! git diff --quiet -- v5.1/index.html v5.1/zh/index.html; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add -- v5.1/index.html v5.1/zh/index.html
+            git commit -m 'Update verified FlyADE downloads'
+            git push origin HEAD:"$GITHUB_REF_NAME"
+            echo 'updated=true' >> "$GITHUB_OUTPUT"
+          fi
+
+  # Pushes made by GITHUB_TOKEN do not start a second push-triggered workflow.
+  refresh-github-pages:
+    needs: publish-manifest
+    if: needs.publish-manifest.outputs.updated == 'true'
+    uses: ./.github/workflows/github-pages.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
